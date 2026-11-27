@@ -37,6 +37,17 @@ jobs:
             ${{ secrets.DOCKERHUB_USERNAME }}/toko-upacara-backend:${{ github.sha }}
             ${{ secrets.DOCKERHUB_USERNAME }}/toko-upacara-backend:latest
 
+      - name: Build and Push Database Init Image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./server
+          file: ./server/Dockerfile
+          target: init
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/toko-upacara-db-init:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/toko-upacara-db-init:latest
+
       - name: Build and Push Frontend Image
         uses: docker/build-push-action@v7
         with:
